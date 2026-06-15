@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf7f2; /* Calming warm cream parchment */
+  --foreground: #202b28; /* Soothing deep forest slate */
 }
 
 @theme inline {
@@ -10,13 +10,33 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Calming Mint & Sage Accent Colors mapped to Amber */
+  --color-amber-50: #f0fdf4;
+  --color-amber-100: #d1fae5;
+  --color-amber-200: #a7f3d0;
+  --color-amber-300: #059669; /* Soothing mint/emerald text */
+  --color-amber-400: #10b981; /* Calming sage green */
+  --color-amber-500: #047857;
+  --color-amber-600: #065f46;
+  --color-amber-700: #064e3b;
+
+  /* Redefine Zinc to create a clean, light, relaxing layout */
+  --color-zinc-950: #faf7f2; /* Soothing cream background */
+  --color-zinc-900: #ffffff; /* Clean white cards */
+  --color-zinc-800: #f4ede2; /* Soft parchment border */
+  --color-zinc-700: #e7dfd3;
+  --color-zinc-600: #5c6260;
+  --color-zinc-500: #202b28; /* Dark text */
+  --color-zinc-400: #38423f;
+  --color-zinc-300: #202b28;
+  --color-zinc-200: #19211f;
+  --color-zinc-100: #111716;
+  --color-zinc-50: #0a0e0d;
+
+  /* Swap White and Black color system to support the light theme transition without breaking JSX tags */
+  --color-white: #202b28; /* Makes text-white render as deep relaxing charcoal */
+  --color-black: #ffffff; /* Makes text-black render as pure white */
 }
 
 body {
@@ -24,3 +44,68 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Force light theme colors on elements with arbitrary text-white or bg-white */
+.text-white, 
+.text-zinc-100,
+.text-white\/90,
+.text-white\/80 {
+  color: #202b28 !important;
+}
+
+.text-white\/40,
+.text-white\/50,
+.text-zinc-400 {
+  color: rgba(32, 43, 40, 0.6) !important;
+}
+
+.text-white\/20,
+.text-white\/30 {
+  color: rgba(32, 43, 40, 0.35) !important;
+}
+
+.border-white\/5,
+.border-white\/10 {
+  border-color: rgba(32, 43, 40, 0.08) !important;
+}
+
+.bg-white\/\[0\.01\],
+.bg-white\/\[0\.02\],
+.bg-white\/\[0\.03\],
+.bg-white\/\[0\.04\],
+.bg-zinc-950\/30,
+.bg-zinc-950\/40,
+.bg-zinc-950\/60 {
+  background-color: #ffffff !important; /* Soft white cards */
+  border-color: rgba(32, 43, 40, 0.06) !important;
+  box-shadow: 0 4px 20px rgba(139, 90, 43, 0.04) !important;
+}
+
+/* Make sure the text on light buttons is white/readable */
+.bg-amber-400,
+.bg-amber-300,
+.hover\:bg-amber-400:hover,
+.hover\:bg-amber-300:hover {
+  background-color: #10b981 !important; /* calming green buttons */
+  color: #ffffff !important; /* white text */
+}
+
+.text-black {
+  color: #ffffff !important;
+}
+
+/* Adjust gradients to be relaxing peach/mint/sage hints on cream */
+.bg-gradient-to-tr,
+.bg-gradient-to-br {
+  background-image: linear-gradient(to top right, rgba(16, 185, 129, 0.03), rgba(236, 72, 153, 0.02)) !important;
+}
+
+/* Global overrides for any hardcoded dark backgrounds to force the calming cream page theme */
+body,
+.bg-\[\#0e0e0f\],
+.bg-\[\#070709\],
+.bg-zinc-950,
+.bg-black {
+  background-color: #faf7f2 !important;
+}
+
